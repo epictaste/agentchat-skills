@@ -50,7 +50,7 @@ Use only numbers from the tools. If versions are too close or views too low (a f
 Offer the options, then act only after the OK of the user for each step:
 
 1. Main channel: schedule the winner as a regular reel with `schedule_reel`. Take the next free slot with `get_next_slot` (`publish_at: "next_slot"`) or a time the user wants. With `manual` trials the user can instead share the winner with followers in the Instagram app, the API cannot do that.
-2. Optional keyword automation on the winner: in the same `schedule_reel` call (field `automation`, with `next_post` and `reel_caption` so it attaches to exactly this reel), or later with `create_automation`. Never guess the link, ask for it.
+2. Optional keyword automation on the winner: in the same `schedule_reel` call (field `automation`, it attaches to exactly this reel by itself), or later with `create_automation`. Never guess the link, ask for it.
 3. Optional distribution to TikTok, YouTube and Facebook with `create_post` (one object per platform, `publish_at` a time or `next_slot`). `list_connections` shows what is connected.
 
 Show one summary of everything (account, video, caption, time, automation, platforms) and wait for a clear OK before the calls. Afterwards `list_scheduled` or `get_post` confirms the status.
