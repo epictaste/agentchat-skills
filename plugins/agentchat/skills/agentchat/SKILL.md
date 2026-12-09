@@ -15,7 +15,7 @@ AgentChat answers comments under Instagram reels and posts of Facebook pages wit
 
 ## Hard rules
 
-- **Ask first.** These tools have a live effect on real people or on what is live. Call them only after the user said yes to exactly this action in this conversation: `go_live`, `send_dm`, `reply_to_comment`, `schedule_reel`, `create_post`, `finish_migration` with `confirm_manychat_disconnected: true`, `run_automation_on_existing_comments` with `dry_run: false`, `import_contacts` with `dry_run: false`, `update_automation` with `active: true`, and setting or changing `webhook_url` (on `create_automation` or `update_automation`). Show what will happen first (preview, dry run, list of recipients).
+- **Ask first.** These tools have a live effect on real people or on what is live. Call them only after the user said yes to exactly this action in this conversation: `go_live`, `send_dm`, `reply_to_comment`, `reply_privately`, `schedule_reel`, `update_scheduled`, `create_post`, `update_post`, `finish_migration` with `confirm_manychat_disconnected: true`, `run_automation_on_existing_comments` with `dry_run: false`, `import_contacts` with `dry_run: false`, `update_automation` with `active: true`, and setting or changing `webhook_url` (on `create_automation` or `update_automation`). Show what will happen first (preview, dry run, list of recipients).
 - **Dry run first.** `import_automations`, `import_contacts` and `run_automation_on_existing_comments` default to a dry run. Show the result before the real call.
 - **Never change ManyChat** except pausing an automation when the user explicitly says OK for that automation. Downloading the contact export only after the user said OK. No deleting, no editing, no publishing there.
 - **Never invent links.** If a link is missing, ask.
@@ -24,7 +24,7 @@ AgentChat answers comments under Instagram reels and posts of Facebook pages wit
 
 ## Which workflow
 
-Short commands in Claude Code: `/agentchat:manychat` (switch from ManyChat), `/agentchat:reel` (automation for one reel), `/agentchat:test-round` (test versions as trial reels, post the winner) and `/agentchat:channel-report` (weekly or monthly report over all channels).
+Short commands in Claude Code: `/agentchat:manychat` (switch from ManyChat), `/agentchat:reel` (automation for one reel), `/agentchat:test-round` (test versions as trial reels, post the winner), `/agentchat:channel-report` (weekly or monthly report over all channels), `/agentchat:content-week` (plan a week of posts), `/agentchat:carousel` (carousel from images), `/agentchat:inbox` (go through comments and DMs) and `/agentchat:health-check` (find what is broken).
 
 | The user wants | Read |
 | --- | --- |
@@ -33,9 +33,14 @@ Short commands in Claude Code: `/agentchat:manychat` (switch from ManyChat), `/a
 | An automation for a new or existing reel | [new-reel.md](references/new-reel.md) |
 | Numbers, insights (all platforms), trial reels, funnels, contacts, export | [review-and-stats.md](references/review-and-stats.md) |
 | A button menu, several reminders or questions before the link | [flows.md](references/flows.md) |
-| Publish or schedule a reel, photo post or story, on one or several platforms | [scheduling.md](references/scheduling.md) |
+| Publish or schedule a reel, photo post, carousel or story, on one or several platforms, posting slots | [scheduling.md](references/scheduling.md) |
+| Read comments and DMs, answer by hand, runs of an automation | [inbox.md](references/inbox.md) |
 | Test versions of a reel, post the winner | [test-round](../test-round/SKILL.md) |
 | A weekly or monthly report over all channels | [channel-report](../channel-report/SKILL.md) |
+| Plan a week of posts | [content-week](../content-week/SKILL.md) |
+| A carousel from several images | [carousel](../carousel/SKILL.md) |
+| Go through open comments and DMs | [inbox](../inbox/SKILL.md) |
+| Check what is broken or missing | [health-check](../health-check/SKILL.md) |
 | Something does not work | [troubleshooting.md](references/troubleshooting.md) |
 
 ## Flows (multi step DMs, button menus, reminders)

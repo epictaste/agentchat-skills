@@ -5,9 +5,9 @@ description: "Test two or three versions of a reel as Instagram trial reels, com
 
 # Test versions, post the winner
 
-The hard rules of the [AgentChat skill](../agentchat/SKILL.md) apply: nothing goes live without an explicit OK, name the account on every call. Background on trial reels and numbers: [review-and-stats.md](../agentchat/references/review-and-stats.md), publishing fields: [scheduling.md](../agentchat/references/scheduling.md).
+The hard rules of the AgentChat skill apply: nothing goes live without an explicit OK, name the account on every call. Load the agentchat skill for details on trial reels, numbers and publishing fields.
 
-If the AgentChat tools are missing, follow [connect.md](../agentchat/references/connect.md) first. Call `status`, check `publishing`, and settle the account if there are several.
+If the AgentChat tools are missing, load the agentchat skill and follow its connect.md first. Call `status`, check `publishing`, and settle the account if there are several.
 
 ## 1. Ask (one block)
 
@@ -47,8 +47,10 @@ Use only numbers from the tools. If versions are too close or views too low (a f
 
 ## 5. Post the winner
 
-Offer the options, then act only after the OK:
+Offer the options, then act only after the OK of the user for each step:
 
-- `manual` trials: the user shares the winner with followers in the Instagram app.
-- Or post the winner as a regular reel, and distribute it to the other platforms with `create_post`. Show the summary first.
-- Optional: a keyword automation on the winner, see [the reel skill](../reel/SKILL.md).
+1. Main channel: schedule the winner as a regular reel with `schedule_reel`. Take the next free slot with `get_next_slot` (`publish_at: "next_slot"`) or a time the user wants. With `manual` trials the user can instead share the winner with followers in the Instagram app, the API cannot do that.
+2. Optional keyword automation on the winner: in the same `schedule_reel` call (field `automation`, with `next_post` and `reel_caption` so it attaches to exactly this reel), or later with `create_automation`. Never guess the link, ask for it.
+3. Optional distribution to TikTok, YouTube and Facebook with `create_post` (one object per platform, `publish_at` a time or `next_slot`). `list_connections` shows what is connected.
+
+Show one summary of everything (account, video, caption, time, automation, platforms) and wait for a clear OK before the calls. Afterwards `list_scheduled` or `get_post` confirms the status.

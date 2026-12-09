@@ -18,8 +18,13 @@ Report a few useful ratios, for example clicked of link_sent, or how many stoppe
 ## Instagram insights
 
 - `post_insights` (optional `media_id`, otherwise the latest `limit` posts) returns views, reach, likes, comments, shares, saved, reposts and total_interactions. Reels also get `avg_watch_time_s`, `total_watch_time_s` and `reels_skip_rate` (percent of views skipped in the first 3 seconds); crossposted reels get `facebook_views`.
+- `post_insights` with `sort_by` (`views`, `reach`, `likes`, `comments`, `shares` or `saves`, without `media_id`) looks at the latest 50 posts and returns the best `limit`, highest first. Use it for top and flop.
 - `account_insights` (`days` 1 to 30, optional `demographics`) returns account totals, reach per day and, if asked, the audience by age, gender, country and city.
 - Instagram has no retention curve in its API. Numbers can be up to 48 hours late. If the tool says insights are not allowed, the user reconnects the Instagram account once at https://agentchat.georgkinzel.de/app/connections and allows insights.
+
+## History over time
+
+`get_insights_history` returns the numbers AgentChat recorded once a day, oldest first, so you can compare weeks and see growth or a drop. Without `media_id` it returns account numbers of every connected platform, with `media_id` one post or video. Optional `platform`, `metric` and `days` (1 to 400, default 30). Recording starts with the first daily run after connecting, older days cannot be filled in.
 
 ## YouTube, TikTok and Facebook numbers
 

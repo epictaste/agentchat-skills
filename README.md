@@ -46,7 +46,8 @@ plugins/agentchat/
   .mcp.json                            AgentChat connector (OAuth)
   skills/agentchat/SKILL.md            overview, rules, routing
   skills/agentchat/references/         one file per workflow
-  skills/{manychat,reel,test-round,channel-report}/   short commands
+  skills/{manychat,reel,test-round,channel-report,
+        content-week,carousel,inbox,health-check}/   short commands
 ```
 
 ## Skills
@@ -55,7 +56,11 @@ plugins/agentchat/
 - `/agentchat:manychat`: switch from ManyChat.
 - `/agentchat:reel`: keyword automation for one reel.
 - `/agentchat:test-round`: test versions as trial reels, compare the numbers, post the winner.
-- `/agentchat:channel-report`: weekly or monthly report across Instagram, YouTube, TikTok and Facebook.
+- `/agentchat:channel-report`: weekly or monthly report across Instagram, YouTube, TikTok and Facebook, with the change against the previous period.
+- `/agentchat:content-week`: plan a week of posts with slots, captions, first comments, keyword automations and crossposts.
+- `/agentchat:carousel`: carousel from images with order, alt texts, caption and first comment.
+- `/agentchat:inbox`: go through open comments and DMs, draft answers, send them after your OK.
+- `/agentchat:health-check`: find broken connections, failed runs, reels without an automation and the publishing limit.
 
 ## Try it
 
