@@ -62,6 +62,10 @@ Every contact also has CRM fields: `einstufung` (agentur, produkt, egal, offen),
 
 `activity` lists the latest events, filter with `kind` (for example `error`, `dm_out`, `comment_in`), `automation_id` or `contact`.
 
+## Setter funnel
+
+`setter_funnel` shows where leads drop off: contacts who got a DM from an automation in the period (`days`, default 30), then dm_sent → asked → answered → classified (agentur, produkt, egal) → handed_over (übergeben or eingeladen) → booked → call_held, each with `of_previous_pct`. It counts the CRM `status` and `einstufung` of each contact once. Narrow it with `automation_id`, `media_id` or `keyword`, or split it with `by: "automation"` or `by: "reel"`. Show it as a short table, biggest drop first.
+
 ## Export
 
 - `export_data` with `table` (contacts, automations, runs, events, clicks, scheduled_posts, videos) returns the rows as CSV directly, optional `since`.
