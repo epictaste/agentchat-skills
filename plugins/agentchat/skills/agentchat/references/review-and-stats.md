@@ -49,6 +49,15 @@ Report a few useful ratios, for example clicked of link_sent, or how many stoppe
 - `get_contact` shows runs and history of one person.
 - `update_contact` sets tags (`add_tags`, `remove_tags`), email or a note.
 
+### CRM fields (leads)
+
+Every contact also has CRM fields: `einstufung` (agentur, produkt, egal, offen), `einstufung_grund` (short reason), `status` (gefragt, geantwortet, übergeben, eingeladen, gebucht, gespräch_war), `antworten` (question/answer pairs with time), `profil` (object with public profile data such as bio, business, branche, website) and `quelle` (comment keyword or reel; filled from the first automation if empty).
+
+- `update_contact` sets them, `add_antworten` appends answers, `null` clears a field.
+- `update_contacts` writes up to 500 contacts in one call (`updates: [{contact, einstufung, einstufung_grund, profil, quelle, ...}]`); unknown contacts and invalid values come back under `failed`, the rest is saved.
+- `list_contacts` filters with `einstufung` (offen also matches contacts without one), `status` (none = no status yet), `quelle` (part of it) and `has_profil`; several values separated by comma, for example `einstufung: "agentur", status: "übergeben"`.
+- The contacts export carries all CRM fields.
+
 ## Activity
 
 `activity` lists the latest events, filter with `kind` (for example `error`, `dm_out`, `comment_in`), `automation_id` or `contact`.
