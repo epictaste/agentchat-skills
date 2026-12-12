@@ -161,7 +161,7 @@ Adding this to reels that already ran: the people who got the freebie before do 
 The step text asks the first question. Every typed reply goes to the AI setter (Anthropic API, default model `claude-haiku-5-5`). It asks one question at a time and collects three things: the person's problem, whether they tried it with AI and where it got stuck, and details (how it runs today, who is involved). It never asks again for something already said. The three answers land on the contact in `profil.setter` (`problem`, `ki_versuch`, `details`), plus `einstufung` and `einstufung_grund`.
 
 Exits:
-- All three known, or `agentur`, or a question it cannot answer from its knowledge: handover. The owner gets a Telegram message with the three answers and the chat (operator account only), the contact gets status `übergeben`, the activity shows agent_handoff. With `agent_goto.agentur` that step goes out instead of the setter's last reply.
+- All three known, or `agentur`, or a question it cannot answer from its knowledge: handover. The owner gets a Telegram message with the three answers and the chat (through the account's own setter bot if one is set in Settings > AI setter, otherwise only on the operator account; a reply to that message in Telegram goes to the person as a DM, only within 24 hours after their last message), the contact gets status `übergeben`, the activity shows agent_handoff. With `agent_goto.agentur` that step goes out instead of the setter's last reply.
 - Done with `produkt` or `egal`: the step in `agent_goto` goes out (for example the freebie), otherwise the setter's last reply and the flow ends.
 - No answer: nothing. An agent step has no wait.
 
