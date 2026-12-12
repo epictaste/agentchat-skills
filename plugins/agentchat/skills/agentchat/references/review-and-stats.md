@@ -65,6 +65,9 @@ Every contact also has CRM fields: `einstufung` (agentur, produkt, egal, offen),
 ## Setter funnel
 
 `setter_funnel` shows where leads drop off: contacts who got a DM from an automation in the period (`days`, default 30), then dm_sent → asked → answered → classified (agentur, produkt, egal) → handed_over (übergeben or eingeladen) → booked → call_held, each with `of_previous_pct`. It counts the CRM `status` and `einstufung` of each contact once. Narrow it with `automation_id`, `media_id` or `keyword`, or split it with `by: "automation"` or `by: "reel"`. Show it as a short table, biggest drop first.
+## Top leads
+
+For "who are my best leads": `list_contacts` with `einstufung: "agentur"` (or `"agentur,produkt"`) and `status: "none,geantwortet"`. Show username, einstufung_grund and quelle as a short table. With `format: "csv"` the same list comes back as CSV to save. Never message these contacts from here: the user writes to them in the Instagram app.
 
 ## Export
 
