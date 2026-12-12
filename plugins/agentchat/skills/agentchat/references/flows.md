@@ -38,6 +38,7 @@ Pass `flow` to `create_automation` or `update_automation` (REST the same). Setti
 - Wait: after_minutes from 0 to 1380, if one of no_click (no link click since this step), no_reply (no message and no tap since this step) or always, plus goto. If the condition is not met when the wait is due, nothing more is sent automatically (menu buttons in that step can still be tapped). after_minutes 0 with always sends the next DM right after, handy to merge two paths into one.
 - Waits must not form a loop. Buttons may lead back to the menu.
 - Email: `"email": { "goto": "thanks", "retry_text": "..." }` lets a step wait for an email reply (see recipe 4). Not together with a wait of 0 minutes and always.
+- AI setter: `"agent": true` on a step lets the AI setter answer the typed reply (see recipe 6). No wait (nobody gets a follow-up), not together with email. `"agent_goto": {"produkt": "top10"}` sends that step when the setter is done with this einstufung.
 - Once per contact: `"skip_if_tag": "freebie"` on a step means: if the contact already has this tag, the step is not sent and the flow ends (see recipe 5). Not on the start step. `once_per_user` only counts one automation, this one works across all of them.
 
 ## The 24 hour window
@@ -154,6 +155,43 @@ Every reel gets its own link, plus a freebie after it. Set `tags` and `skip_if_t
 ```
 
 Adding this to reels that already ran: the people who got the freebie before do not have the tag yet. Tag them first, with `import_contacts` (a list of ig_id and tags, dry_run first) or `update_contact`. A skipped step shows up as flow_step_skipped in the activity.
+
+### 6. AI setter: qualify in the chat
+
+The step text asks the first question. Every typed reply goes to the AI setter (Anthropic API, default model `claude-haiku-5-5`). It asks one question at a time and collects three things: the person's problem, whether they tried it with AI and where it got stuck, and details (how it runs today, who is involved). It never asks again for something already said. The three answers land on the contact in `profil.setter` (`problem`, `ki_versuch`, `details`), plus `einstufung` and `einstufung_grund`.
+
+Exits:
+- All three known, or `agentur`, or a question it cannot answer from its knowledge: handover. The owner gets a Telegram message with the three answers and the chat (operator account only), the contact gets status `übergeben`, the activity shows agent_handoff. With `agent_goto.agentur` that step goes out instead of the setter's last reply.
+- Done with `produkt` or `egal`: the step in `agent_goto` goes out (for example the freebie), otherwise the setter's last reply and the flow ends.
+- No answer: nothing. An agent step has no wait.
+
+Booking: set `booking_url` (https) on the automation and the setter, once it has the three answers, asks one more question (what would be different if it were solved) and then sends the invitation with this link and hands over. Empty = plain handover as above.
+
+Knowledge: the setter only answers from the article behind `link_url` (fetched when the automation is created or the link changes, https only), the reel caption and `agent_context` (for example the reel script). Without any of these it hands over right away without a call. Messages about a missing link get no answer from the setter. If asked whether it is an AI, it says yes.
+
+Setup: the owner enters their Anthropic API key in the dashboard (Settings > AI setter). Never ask for the key in the chat, `agent_settings` does not accept it. Without a key the step text still goes out, the reply is stored on the contact (`antworten`) and the flow ends. `agent_settings` reads and sets the rest: model, prompt (questions, tone and rules of the owner), links (the only links the setter may send; any other link stops the reply and hands over), daily_limit (calls per account and day, default 300).
+
+Limits: at most 3 replies per contact and day and 5 per conversation, then handover without a call. A refusal or an API error also hands over.
+
+Buttons of an earlier step can lead into an agent step with its own question:
+
+```json
+{
+  "start": "ask",
+  "steps": {
+    "ask":      { "text": "Quick question: do you want to use AI in your business or just look around?",
+                  "buttons": [ { "title": "In my business", "goto": "business" },
+                               { "title": "For my job", "goto": "job" },
+                               { "title": "Just looking", "goto": "top10" } ] },
+    "business": { "text": "What do you do, and what is the biggest problem right now?", "agent": true,
+                  "agent_goto": { "agentur": "owner", "produkt": "top10" } },
+    "job":      { "text": "Where do you see the biggest potential for AI in your company?", "agent": true,
+                  "agent_goto": { "agentur": "owner", "produkt": "top10" } },
+    "owner":    { "text": "Sounds like AI can really move something for you. I'll look at it myself and get back to you." },
+    "top10":    { "text": "Here are my top 10 tools 👇", "buttons": [ { "title": "Get them", "url": "https://example.com/start" } ] }
+  }
+}
+```
 
 ## Workflow
 
