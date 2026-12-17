@@ -39,6 +39,7 @@ Pass `flow` to `create_automation` or `update_automation` (REST the same). Setti
 - Waits must not form a loop. Buttons may lead back to the menu.
 - Email: `"email": { "goto": "thanks", "retry_text": "..." }` lets a step wait for an email reply (see recipe 4). Not together with a wait of 0 minutes and always.
 - AI setter: `"agent": true` on a step lets the AI setter answer the typed reply (see recipe 6). No wait (nobody gets a follow-up), not together with email. `"agent_goto": {"produkt": "top10"}` sends that step when the setter is done with this einstufung.
+- Handoff: `"handoff": true` on a step marks the contact as handed off and notifies the owner when the step goes out (useful at the end of a button qualification flow without an AI chat).
 - Once per contact: `"skip_if_tag": "freebie"` on a step means: if the contact already has this tag, the step is not sent and the flow ends (see recipe 5). Not on the start step. `once_per_user` only counts one automation, this one works across all of them.
 
 ## The 24 hour window
