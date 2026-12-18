@@ -45,7 +45,12 @@ Report a few useful ratios, for example clicked of link_sent, or how many stoppe
 
 ## Contacts
 
-- `list_contacts` filters by `search`, `tag`, `follows`, `has_email`, `clicked`, `automation_id`, `since`, and without_tag (contacts that do not have that tag).
+- `list_contacts` filters by `search`, `tag`, `follows`, `has_email`, `got_link`, `clicked`, `messaged`, `automation_id`, `since`, and without_tag (contacts that do not have that tag). All filters combine. `sort: "newest"` lists new contacts first, the default is last active first.
+- Got a link but clicked none: `got_link: true, clicked: false`. Each contact carries `got_link` and `clicked` (null = no link sent or clicks are not counted).
+- Both mean any link, no matter which. A flow can send several links, so never report `clicked` as clicks on one certain freebie. Clicks per message are in the flow stats of `get_automation`.
+- `follows` is the result of the last check, and AgentChat only checks people who pass a follow gate. Many contacts are unknown: find them with `follows_checked: false` and never report them as "does not follow".
+- `messaged` means they wrote or tapped a button. It does not mean they follow the account.
+- ManyChat imports bring tags with a date such as `link_clicked (2026-10-07 16:33:21)`. `tag_group: "link_clicked"` finds all of them at once.
 - `get_contact` shows runs and history of one person.
 - `update_contact` sets tags (`add_tags`, `remove_tags`), email or a note.
 
