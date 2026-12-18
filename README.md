@@ -17,25 +17,37 @@ Docs: https://agentchat.georgkinzel.de/docs
 
 The plugin also adds the AgentChat connector (`https://agentchat.georgkinzel.de/mcp`). Run `/mcp`, choose AgentChat and log in to AgentChat (Google or email). Connect your Instagram accounts at https://agentchat.georgkinzel.de/app/connections. One connector covers all accounts of your login.
 
-### Any agent with Agent Skills, including Codex
+### Codex (plugin, includes the connector)
+
+```
+codex plugin marketplace add epictaste/agentchat-skills
+codex plugin add agentchat@agentchat
+codex mcp login AgentChat
+```
+
+### Any other agent with Agent Skills
 
 ```
 npx skills add epictaste/agentchat-skills
 ```
 
-Then connect AgentChat in your agent, for Codex:
+Then add the connector `https://agentchat.georgkinzel.de/mcp` in your agent and log in.
 
-```
-codex mcp add agentchat --url https://agentchat.georgkinzel.de/mcp
-codex mcp login agentchat
-```
+### Claude on web, desktop and phone (plugin, includes the connector)
 
-### Claude.ai
+1. Open https://claude.ai/customize/plugins and choose Add, Add marketplace.
+2. Enter `epictaste/agentchat-skills`.
+3. Open AgentChat in the list, choose Add and log in when Claude asks you to connect it.
 
-1. Download this repository (Code, Download ZIP) and unpack it.
-2. Zip the folder `plugins/agentchat/skills/agentchat` on its own.
-3. Upload that ZIP under Settings, Capabilities, Skills.
-4. Add the connector under Settings, Connectors, Add custom connector: name `AgentChat`, URL `https://agentchat.georgkinzel.de/mcp`.
+On Team and Enterprise plans an owner of the organization may have to add it.
+
+### ChatGPT (connector)
+
+1. Open https://chatgpt.com/plugins in the browser, press the plus button and choose Add custom MCP server.
+2. Name `AgentChat`, URL `https://agentchat.georgkinzel.de/mcp`, authentication OAuth.
+3. Choose Create as a plugin, install it and log in. In a chat, type `@AgentChat`.
+
+The ChatGPT plan or workspace decides whether you can add your own server.
 
 ## What is inside
 
@@ -63,6 +75,8 @@ plugins/agentchat/
 - `/agentchat:health-check`: find broken connections, failed runs, reels without an automation and the publishing limit.
 
 ## Try it
+
+Ready prompts for every topic: https://agentchat.georgkinzel.de/app/agent
 
 - "Connect AgentChat and check the status."
 - "Move my ManyChat automations to AgentChat."

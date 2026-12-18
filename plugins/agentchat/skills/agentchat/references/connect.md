@@ -13,12 +13,12 @@ The 7 day trial starts when the first account is connected.
 
 ## 2. Way 1: connector with login (recommended)
 
-Connector URL: `https://agentchat.georgkinzel.de/mcp`. No key to copy. One connector per login covers all its Instagram accounts. The assistant opens a login page, the user logs in to AgentChat and clicks Allow.
+Connector URL: `https://agentchat.georgkinzel.de/mcp`. No key to copy. One connector per login covers all its Instagram accounts. The assistant opens a login page, the user logs in to AgentChat and clicks Allow. The same steps with copy buttons, plus ready prompts for every topic: https://agentchat.georgkinzel.de/app/agent
 
-- Claude.ai or the Claude apps: Settings, Connectors, Add custom connector. Name `AgentChat`, URL as above.
+- Claude on web, desktop and phone: the plugin brings skills and connector. Customize, Plugins, Add, Add marketplace, enter `epictaste/agentchat-skills`, then add AgentChat and log in. Only the connector: Customize, Connectors, Add, Add custom connector, name `AgentChat`, URL as above. On Team and Enterprise plans an owner may have to add it.
 - Claude Code: `claude mcp add --transport http agentchat https://agentchat.georgkinzel.de/mcp`, then `/mcp` and choose AgentChat to log in. If the AgentChat plugin is installed, the connector is already there, only the login is missing. If you just installed the plugin from the command line, the running session does not see it yet: tell the user to type `/reload-plugins`, then `/mcp`, scroll down to the plugin section, choose `plugin:agentchat:AgentChat`, Authenticate and log in to AgentChat. Then they say "done" and you continue.
-- ChatGPT: needs developer mode (Settings, Connectors). Add a connector with the URL above and authentication OAuth.
-- Codex: `codex mcp add agentchat --url https://agentchat.georgkinzel.de/mcp`, then `codex mcp login agentchat`.
+- ChatGPT: open https://chatgpt.com/plugins in the browser, plus button, Add custom MCP server. Name `AgentChat`, URL as above, authentication OAuth, then Create as a plugin, install it and type `@AgentChat` in a chat. The plan or workspace decides whether the user can add their own server.
+- Codex: `codex plugin marketplace add epictaste/agentchat-skills`, `codex plugin add agentchat@agentchat`, then `codex mcp login AgentChat`. Only the connector: `codex mcp add agentchat --url https://agentchat.georgkinzel.de/mcp`, then `codex mcp login agentchat`.
 
 ## 3. Way 2: API key
 
