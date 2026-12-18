@@ -16,10 +16,11 @@ Several accounts in `status`: settle which account the reel goes to (ask if the 
    - Local file: `upload_video` returns a one time `upload_url` (1 hour, MP4 or MOV). Upload with `curl -T reel.mp4 -H "Content-Type: video/mp4" "<upload_url>"`. Use the returned `video_id`. One upload per account at a time: wait until the upload finished before starting the next one.
    - Public URL: pass `video_url` directly.
    - Photos: `upload_media` with `content_type` `image/jpeg` (JPEG only, Instagram rejects PNG) returns an upload URL and a `media_id`, or pass `source_url` and the server fetches a public https file itself. Use the `media_id` as `image_id` or as an entry of `media`. Or pass a public `image_url`.
+   - Cover from a local JPEG: `upload_media` the same way, then `cover_image_id` in `schedule_reel` (or `instagram.cover_image_id` in `create_post`). For YouTube pass it as `youtube.thumbnail_image_id` (max 2 MB, verified channels only). One image can serve both in the same `create_post` call. It is deleted once no open post needs it, so upload it again for a later call.
 2. Agree on caption, time (`now` or ISO with time zone, for example `2026-10-20T18:00:00+02:00`), cover and whether it is a trial reel.
 3. Optional automation: same fields as in [new-reel.md](new-reel.md), it attaches to exactly this reel once it is live.
    `publish_at` also takes `next_slot`, the next free slot of the posting schedule (see Posting slots).
-4. Show a summary and ask for an explicit OK. Then `schedule_reel`.
+4. Show a summary and ask for an explicit OK. Then `schedule_reel` with an `idempotency_key` (any unique text for this post): after a timeout call it again with the same key, nothing is posted twice. A failed or cancelled post keeps its key: to post it again, use a new key.
 5. `list_scheduled` shows the status. Publishing happens at most 2 minutes after the set time. Uploaded files are deleted after publishing, cancelling or failing.
 
 ## Format: reel, post or story
@@ -27,7 +28,7 @@ Several accounts in `status`: settle which account the reel goes to (ask if the 
 `schedule_reel` takes `format`:
 - `reel` (default): the video as a reel.
 - `post`: with `image_url` (public JPEG) a photo post. With a video Instagram only publishes reels, so it becomes a reel that also shows in the feed.
-- `post` with `media` (2 to 20 items, photos and videos mixed, each a `media_id`, `image_url` or `video_url`, optional `alt_text` per photo): a carousel. It takes caption, `collaborators` and `first_comment`, but no cover, trial or `share_to_feed`.
+- `post` with `media` (2 to 20 items, photos and videos mixed, each a `media_id`, `image_url` or `video_url`, optional `alt_text` per photo): a carousel. It takes caption, `collaborators` and `first_comment`, but no cover, trial or `share_to_feed`. With videos in it Instagram processes each one first: status `processing` is normal, the carousel goes out once all are ready.
 - `story`: video or `image_url`, gone after 24 hours. No caption, no cover, no stickers (link, poll) through the API, and no automation attaches to it. Story replies are handled by an automation with the story reply trigger.
 
 ## Extras for Instagram posts
@@ -35,7 +36,7 @@ Several accounts in `status`: settle which account the reel goes to (ask if the 
 - `collaborators`: up to 3 usernames without @ (reels, photo posts, carousels). Instagram may refuse the invitation, then the post fails with Instagram's error.
 - `alt_text`: one photo post only, up to 1000 characters. In a carousel it goes on each item.
 - `first_comment`: posted as a comment right after publishing (hashtags, a link), not for stories. If it fails the post stays live and the error shows in `list_scheduled`.
-- `update_scheduled` with the `id` changes a post that is not published yet: `caption`, `cover_url` (reels), `first_comment`, `collaborators`, `alt_text`. Pass only what changes, an empty value clears. Needs an explicit OK. While the upload to Instagram runs, or after publishing, it fails: `cancel_scheduled` and schedule again.
+- `update_scheduled` with the `id` changes a post that is not published yet: `publish_at`, `caption`, `cover_image_id` or `cover_url` (reels), `first_comment`, `collaborators`, `alt_text`. Pass only what changes, an empty value clears. Needs an explicit OK. While the upload to Instagram runs, or after publishing, it fails: `cancel_scheduled` and schedule again.
 
 ## Posting slots
 
