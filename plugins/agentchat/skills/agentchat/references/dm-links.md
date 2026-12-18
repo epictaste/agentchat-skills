@@ -12,11 +12,12 @@ The active automations of the account are the list. A new automation counts righ
 4. After some days `dm_links` again and go through `decisions` together. `action: "owner"` filters the people who need the owner.
 5. `mode: "on"` only after an explicit OK. From then on real people get the link.
 
-`text` changes the message before the link (null = default in the account's language). A note that the reply is automatic is always added, Meta asks for it. `daily_limit` caps the AI calls per day.
+`text` changes the message before the link (null = default in the account's language), except for automations with a flow. A note that the reply is automatic is always added, Meta asks for it. `daily_limit` caps the AI calls per day.
 
 ## What to expect
 
 - No follower check on this way. An email question of the automation still comes first. No reminder is sent.
+- An automation with a flow starts its flow with its own first message plus the automatic note, without the opening button. Later steps follow as usual. In `words`, `link_url` is what the person gets right away; `flow: true` with `link_url: null` means the flow starts with a menu or a question.
 - Flows, the AI setter, DM automations and "I did not get the link" come first. After the owner wrote to someone, AgentChat stays out of that conversation for 24 hours.
 - Asked again for a link that was already sent: once more as plain text, then it goes to the owner.
 - Requests for the owner: no reply to the person. The owner gets one collected email, at most every 3 hours. The messages are in the dashboard (Settings > DM links) and in `decisions`. Help with the answers: [inbox.md](inbox.md).
