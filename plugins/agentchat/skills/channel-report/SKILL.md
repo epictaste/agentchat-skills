@@ -16,7 +16,7 @@ Ask for the period (week = 7 days, month = 30 days; the default is the week) unl
 ## 2. Collect
 
 - Instagram: `account_insights` with `days` set to the period, `post_insights` with `sort_by` `views` (`limit` about 10) for the best posts of the period and the latest posts (`limit` about 20) for the weak ones; keep those inside the period.
-- Comparison with the previous period: `get_insights_history` with `days` set to twice the period, split the day values in the two halves per metric and compare the sums. Only the days AgentChat recorded exist; if the earlier half is missing or short, say so and skip the comparison.
+- Comparison with the previous period: `get_insights_history` with `days` set to twice the period, split the day values in the two halves per metric and compare the sums. For followers and subscribers compare the last value of each half instead, and never add up reach. Only the days AgentChat recorded exist; if the earlier half is missing or short, say so and skip the comparison.
 - YouTube, TikTok, Facebook: `platform_insights` per connected platform with `days`. Per-post values from `post_stats` where it covers the post.
 - DM funnel: `stats` with `days`. Name triggered, dm_sent, link_sent and clicked per automation, and one or two ratios (clicked of link_sent, stopped at the follower check).
 - DM part, errors and open work: `list_runs` per automation with the most triggers (`state` for failed ones, `since` the period start) to name error causes, and `list_recent_comments` with `only_unanswered` and `since` for the number of comments nobody answered.

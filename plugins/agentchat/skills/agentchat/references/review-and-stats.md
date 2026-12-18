@@ -24,13 +24,13 @@ Report a few useful ratios, for example clicked of link_sent, or how many stoppe
 
 ## History over time
 
-`get_insights_history` returns the numbers AgentChat recorded once a day, oldest first, so you can compare weeks and see growth or a drop. Without `media_id` it returns account numbers of every connected platform, with `media_id` one post or video. Optional `platform`, `metric` and `days` (1 to 400, default 30). Recording starts with the first daily run after connecting, older days cannot be filled in.
+`get_insights_history` returns the numbers AgentChat recorded once a day, oldest first, so you can compare weeks and see growth or a drop. Without `media_id` it returns account numbers of every connected platform, with `media_id` one post or video. Optional `platform`, `metric` and `days` (1 to 400, default 30). It includes the Instagram followers and YouTube subscribers of each day. A value is recorded around 03:00 UTC and covers the 24 hours before, so it mostly shows the day before. Recording starts with the first daily run after connecting. Only the Instagram account numbers (not followers) of the last 90 days are fetched once, spread over the first nights; everything else cannot be filled in. Followers and subscribers are totals: compare the first and the last day, never add days up. Reach counts people anew every day, so do not add it up over days or channels.
 
 ## YouTube, TikTok and Facebook numbers
 
 `platform_insights` with `platform` youtube, tiktok or facebook (optional `connection_id`, `video_ids`, `limit`, `days`):
 
-- youtube: views, likes, comments per video. With the analytics permission also watch time, `averageViewPercentage`, shares and subscribers gained.
+- youtube: subscribers of the channel (`account`, missing if the channel hides them), views, likes, comments per video. With the analytics permission also watch time, `averageViewPercentage`, shares and subscribers gained.
 - tiktok: followers and likes of the account, views, likes, comments and shares per video.
 - facebook: page views, engagement and follows over `days`, plus plays, reach and watch time per reel.
 - youtube with `retention: true` and exactly one `video_ids` entry: the retention curve (watch ratio per point of the video), shows where viewers drop off.
