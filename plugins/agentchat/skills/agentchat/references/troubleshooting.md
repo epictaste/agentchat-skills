@@ -19,6 +19,8 @@ Start with `status`, then `activity` with `kind: "error"`. Explain what you foun
 | `account_status` is `token_invalid` | | The user reconnects the Instagram account at https://agentchat.georgkinzel.de/app/connections (Reconnect). |
 | A tool says AgentChat is paused | `billing_status` | Trial ended or payment failed. The user picks a plan at https://agentchat.georgkinzel.de/app/plan |
 | 429 rate limited | | Wait the seconds from `Retry-After`, then retry once. |
+| `upload_video` or `upload_media` says "Upload limit reached" (REST: 429 with retry_after) | | An account uploads at most 30 videos and 60 images per hour. Wait the seconds from the message, then ask for the upload link again. Nothing was uploaded yet. |
+| Upload of a large file ends with a closed connection (broken pipe, connection reset) instead of an answer | `list_scheduled`, `activity` | The server refused the PUT before the file was complete: another upload of the account still running, limit reached or link expired. Upload one file at a time, always send Content-Length, wait a minute and PUT again to the same link (valid 1 hour, a refused attempt does not use it up). |
 | A JSON-RPC batch is refused, or single calls in it come back rate limited | | A batch holds at most 20 calls. Every tool call in it counts toward the rate limit, writing tools also toward the write limit. Wait the seconds from retry_after, then repeat only the refused calls. |
 | Follower check never passes | `stats` `gated` | After 3 checks the link goes out anyway. Instagram sometimes reports fresh follows late. |
 
