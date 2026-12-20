@@ -34,7 +34,7 @@ Pass `flow` to `create_automation` or `update_automation` (REST the same). Setti
 
 - Step ids: lowercase letters, digits and underscore, up to 32 characters. Up to 50 steps. Every step has to be reachable from the start step.
 - Step: text is required (up to 640 characters, {username} and {name} work). Up to 3 buttons. Optional tags (the contact gets them when the step goes out). Optional wait (one object).
-- Button: title up to 20 characters, unique within its step. Exactly one of goto (a step id, the tap leads there) or url (an https link). Tags only on goto buttons, they are set on the tap.
+- Button: title up to 20 characters, unique within its step. Exactly one of goto (a step id, the tap leads there) or url (an https link). Tags only on goto buttons, they are set on the tap. Each step accepts at most one tap while the run is on that step (taps on steps the run already left or double-taps on two buttons of the same step are ignored).
 - Wait: after_minutes from 0 to 1380, if one of no_click (no link click since this step), no_reply (no message and no tap since this step) or always, plus goto. If the condition is not met when the wait is due, nothing more is sent automatically (menu buttons in that step can still be tapped). after_minutes 0 with always sends the next DM right after, handy to merge two paths into one.
 - Waits must not form a loop. Buttons may lead back to the menu.
 - Email: `"email": { "goto": "thanks", "retry_text": "..." }` lets a step wait for an email reply (see recipe 4). Not together with a wait of 0 minutes and always.

@@ -23,6 +23,7 @@ Then ask everything you do not know yet in **one** message, with a default for e
 - Ask for the email first? (default: no, `email_gate`)
 - Which reel: the latest, another one, or one that is not online yet? For one not online yet: the planned time and the first words of the caption.
 - Optional: a reminder for people who did not click (`follow_up_text`, `follow_up_minutes` up to 1380).
+- Optional: delay the public comment reply (`public_reply_delay_minutes`, 0 to 1440) while the opening DM still goes out right away. When the delayed reply is due, `public_replies` is used if the run is still `opened` (not tapped yet) and `public_replies_opened` if they already tapped/opened the DM (falls back to `public_replies` if empty).
 
 ## 1. Find the reel
 
